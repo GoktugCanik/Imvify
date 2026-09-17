@@ -84,7 +84,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Enhance an image with Real-ESRGAN/SwinIR.")
     parser.add_argument("input", help="Path to the input image")
     parser.add_argument("output", help="Path to write the enhanced output image")
-    parser.add_argument("--model", choices=["realesr-general-x4v3", "swinir-m"], default="swinir-m", help="Which model to run")
+    parser.add_argument("--model", choices=["realesr-general-x4v3", "bsrgan", "swinir-m"], default="swinir-m", help="Which model to run")
     parser.add_argument("--tile-size", type=int, default=200, help="Tile size for tiled inference")
     parser.add_argument("--padding", type=int, default=16, help="Padding added around each tile")
     args = parser.parse_args()

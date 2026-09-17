@@ -4,6 +4,10 @@ A Windows desktop app that restores old, low-quality photos — cleans up noise,
 
 ![before/after demo](docs/media/before_after_showcase.webp)
 
+## Download
+
+Grab the latest Windows installer from the [Releases page](https://github.com/GoktugCanik/Imvify/releases) — no Python or dependencies required.
+
 ## Features
 
 - Open a single photo or a whole batch (drag & drop, or pick multiple files at once)
@@ -11,23 +15,11 @@ A Windows desktop app that restores old, low-quality photos — cleans up noise,
 - Before/after comparison with a draggable slider, zoom/pan, and a quick-flicker toggle
 - Runs on GPU (CUDA) when available, falls back to CPU
 
-## Usage
+## Running from source
 
-```bash
-python main.py
-```
+The sections below are for building and running Imvify from source (contributing, customizing, or running on a platform without a packaged installer). If you just want the app, use the [installer](#download) above instead.
 
-Open an image (or several), pick a model, hit Run. Drag the slider over the result to compare it against the original, then save.
-
-You can also run the engine directly from the command line, no UI needed:
-
-```bash
-python -m engine.enhance input.jpg output.png --model swinir-m
-```
-
-`--model` is one of `realesr-general-x4v3`, `bsrgan`, `swinir-m` (default `swinir-m`). `--tile-size` and `--padding` control the tiled inference used for large images.
-
-## Setup
+### Setup
 
 ```bash
 python -m venv venv
@@ -45,6 +37,22 @@ Model weights aren't included in the repo — drop these into `engine/weights/`:
 - `realesr-general-x4v3.pth` and `realesr-general-wdn-x4v3.pth` from [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN)
 - `SwinIR-M_x4_GAN.pth` from [SwinIR](https://github.com/JingyunLiang/SwinIR)
 - `BSRGAN.pth` from [BSRGAN](https://github.com/cszn/BSRGAN)
+
+### Usage
+
+```bash
+python main.py
+```
+
+Open an image (or several), pick a model, hit Run. Drag the slider over the result to compare it against the original, then save.
+
+You can also run the engine directly from the command line, no UI needed:
+
+```bash
+python -m engine.enhance input.jpg output.png --model swinir-m
+```
+
+`--model` is one of `realesr-general-x4v3`, `bsrgan`, `swinir-m` (default `swinir-m`). `--tile-size` and `--padding` control the tiled inference used for large images.
 
 ## Models
 
