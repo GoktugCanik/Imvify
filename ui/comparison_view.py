@@ -15,6 +15,8 @@ class BeforeAfterView(QWidget):
         self.pan_offset = QPointF(0.0, 0.0)
         self._pan_last_pos = None
 
+        self._target_rect = None
+
         self.setMinimumHeight(200)
         self.setFocusPolicy(Qt.StrongFocus)
 
@@ -28,7 +30,18 @@ class BeforeAfterView(QWidget):
         self.after_pixmap = pixmap
         self.update()
 
+    def _clamp_pan(self, img_size):
+        visible_w = min(self.width() / self.zoom, img_size.width())
+        visible_h = min(self.height() / self.zoom, img_size.height())
+        max_x = (img_size.width() - visible_w) / 2
+        max_y = (img_size.height() - visible_h) / 2
+        self.pan_offset = QPointF(
+            min(max(self.pan_offset.x(), -max_x), max_x),
+            min(max(self.pan_offset.y(), -max_y), max_y),
+        )
+
     def _visible_source_rect(self, img_size):
+        self._clamp_pan(img_size)
         visible_w = min(self.width() / self.zoom, img_size.width())
         visible_h = min(self.height() / self.zoom, img_size.height())
         
@@ -61,6 +74,8 @@ class BeforeAfterView(QWidget):
             target_w = source_rect.width() * self.zoom
             target_h = source_rect.height() * self.zoom
             target_rect = QRectF((self.width() - target_w) / 2, (self.height() - target_h ) / 2, target_w, target_h)
+
+        self._target_rect = target_rect
 
         painter.drawPixmap(target_rect, self.before_pixmap, source_rect)
 
@@ -110,9 +125,12 @@ class BeforeAfterView(QWidget):
         self.update()
 
     def _update_slider(self, x):
-        if self.width() > 0:
-            self.slider_pos = min(max(x / self.width(), 0.0), 1.0)
+        if self._target_rect is not None and self._target_rect.width() > 0:
+            pos = (x - self._target_rect.left()) / self._target_rect.width()
+            self.slider_pos = min(max(pos, 0.0), 1.0)
             self.update()
+        else:
+            return
 
     def keyPressEvent(self, event):
         if event.key() == Qt.Key_Space and not event.isAutoRepeat() and self._flicker_saved_pos is None:
