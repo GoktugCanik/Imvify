@@ -8,6 +8,7 @@ engine/sweep_output/
 build/
 dist/
 *.spec
+!imvify.spec
 .vscode/
 ChatGPT_one.png
 out.png

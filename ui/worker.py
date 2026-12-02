@@ -22,7 +22,14 @@ class EnhanceWorker(QThread):
 
     def run(self):
         device_name = "cuda" if torch.cuda.is_available() else "cpu"
-        self.device_selected.emit(device_name)
+
+        if device_name == "cuda":
+            device_name_label = f"GPU ({torch.cuda.get_device_name(0)})"
+        else:
+            device_name_label = "CPU"
+
+        self.device_selected.emit(device_name_label)
+
 
         start = time.perf_counter()
         try:

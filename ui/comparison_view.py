@@ -57,8 +57,10 @@ class BeforeAfterView(QWidget):
             target_rect = QRectF((self.width() - target_w) / 2, (self.height() - target_h) / 2, target_w, target_h)
             source_rect = QRectF(0, 0, img_size.width(), img_size.height())
         else:
-            target_rect = QRectF(self.rect())
             source_rect = self._visible_source_rect(img_size)
+            target_w = source_rect.width() * self.zoom
+            target_h = source_rect.height() * self.zoom
+            target_rect = QRectF((self.width() - target_w) / 2, (self.height() - target_h ) / 2, target_w, target_h)
 
         painter.drawPixmap(target_rect, self.before_pixmap, source_rect)
 

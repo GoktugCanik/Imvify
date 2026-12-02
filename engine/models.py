@@ -1,11 +1,9 @@
-"""Model registry: which weight files exist, what architecture they load into,
-and how to build/load a ready-to-run model from a name in MODEL_CONFIGS.
-"""
 import torch
 
 from .srvgg_arch import SRVGGNetCompact
 from .swinir_arch import SwinIR
 from .rrdbnet_arch import RRDBNet
+from functools import lru_cache
 
 from pathlib import Path
 
@@ -86,3 +84,7 @@ def load_model(model_name, device, denoise_strength=1.0):
     model.load_state_dict(_load_state_dict(config, denoise_strength))
     model.eval().to(device)
     return model, config["scale"]
+
+@lru_cache(maxsize=1)
+def get_model(model_name, device, denoise_strength = 1.0):
+    return load_model(model_name, device, denoise_strength)

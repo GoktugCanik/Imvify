@@ -336,7 +336,7 @@ class MainWindow(QMainWindow):
         self.progress_bar.setValue(done)
 
     def on_device_selected(self, device):
-        self.device_label.setText(f"Device: {device.upper()}")
+        self.device_label.setText(f"Device: {device}")
 
     def on_finished(self, image, elapsed):
         item = self.active_item

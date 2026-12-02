@@ -2,7 +2,7 @@ import time
 import torch
 import numpy as np
 from PIL import Image, ImageOps
-from .models import load_model
+from .models import get_model
 
 class EnhanceCancelled(Exception):
     """Raised inside enhance_image when cancel_check() returns True."""
@@ -13,7 +13,7 @@ def enhance_image(input_path, output_path, model_name="swinir-m", tile_size=200,
     if device is None:
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    model, scale = load_model(model_name, device, denoise_strength)
+    model, scale = get_model(model_name, device, denoise_strength)
 
     img = ImageOps.exif_transpose(Image.open(input_path))
     has_alpha = img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info)
